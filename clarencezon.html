@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Clarencezon – Shop Everything Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #e3e6e6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Top navbar */
+        .navbar {
+            background-color: #131921;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0.4rem 1rem;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            padding: 0.2rem 0.5rem;
+        }
+
+        .nav-logo span {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ff9900;
+        }
+
+        .nav-location {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.75rem;
+        }
+
+        .nav-location strong {
+            font-size: 0.85rem;
+        }
+
+        .nav-search {
+            flex: 1;
+            display: flex;
+            max-width: 700px;
+        }
+
+        .nav-search select {
+            padding: 0.4rem;
+            border: none;
+            background-color: #f3f3f3;
+            font-size: 0.85rem;
+        }
+
+        .nav-search input {
+            flex: 1;
+            padding: 0.45rem;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-search button {
+            background-color: #febd69;
+            border: none;
+            padding: 0 0.9rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .nav-links div {
+            cursor: pointer;
+        }
+
+        .nav-cart {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Secondary nav */
+        .subnav {
+            background-color: #232f3e;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .subnav a {
+            color: #fff;
+        }
+
+        .subnav .menu {
+            font-weight: bold;
+        }
+
+        /* Hero section */
+        .hero {
+            background: url("https://images.pexels.com/photos/5632371/pexels-photo-5632371.jpeg?auto=compress&cs=tinysrgb&w=1600")
+                center/cover no-repeat;
+            height: 320px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-message {
+            background-color: #f5f6f6;
+            padding: 0.8rem 1rem;
+            margin: 1rem;
+            font-size: 0.85rem;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .hero-message a {
+            color: #007185;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: -80px auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 1rem;
+            min-height: 260px;
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .card img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            margin-bottom: 0.5rem;
+        }
+
+        .card a {
+            font-size: 0.85rem;
+            color: #007185;
+        }
+
+        /* Deals row */
+        .deals-row {
+            margin-top: 1.5rem;
+            background-color: #fff;
+            padding: 1rem;
+        }
+
+        .deals-row h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .deals-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 0.8rem;
+        }
+
+        .deal-item {
+            min-width: 140px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .deal-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .deal-label {
+            display: inline-block;
+            background-color: #cc0c39;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 0.1rem 0.3rem;
+            margin-top: 0.3rem;
+        }
+
+        .deal-price {
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .deal-price span {
+            color: #cc0c39;
+            font-weight: bold;
+        }
+
+        /* Sign-in banner */
+        .signin-banner {
+            background-color: #fff;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .signin-banner button {
+            margin-top: 0.5rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #a88734;
+            background: linear-gradient(#f7dfa5, #f0c14b);
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 2rem;
+            background-color: #232f3e;
+            color: #ddd;
+            font-size: 0.8rem;
+        }
+
+        .footer-top {
+            text-align: center;
+            padding: 0.7rem;
+            background-color: #37475a;
+        }
+
+        .footer-top a {
+            color: #fff;
+        }
+
+        .footer-links {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 1rem;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a4553;
+            text-align: center;
+            padding: 1rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .nav-search {
+                order: 3;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top navbar -->
+    <div class="navbar">
+        <div class="nav-logo">
+            <span>clarencezon</span>
+        </div>
+        <div class="nav-location">
+            <span>Deliver to</span>
+            <strong>United Arab Emirates</strong>
+        </div>
+        <form class="nav-search" onsubmit="event.preventDefault();">
+            <select>
+                <option>All</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>Fashion</option>
+                <option>Home</option>
+            </select>
+            <input type="text" placeholder="Search Clarencezon" />
+            <button type="submit">Search</button>
+        </form>
+        <div class="nav-links">
+            <div>
+                <span>Hello, sign in</span><br />
+                <strong>Account & Lists</strong>
+            </div>
+            <div>
+                <span>Returns</span><br />
+                <strong>& Orders</strong>
+            </div>
+        </div>
+        <div class="nav-cart">
+            🛒 Cart
+        </div>
+    </div>
+
+    <!-- Secondary nav -->
+    <div class="subnav">
+        <span class="menu">☰ All</span>
+        <a href="#">Today's Deals</a>
+        <a href="#">Customer Service</a>
+        <a href="#">Electronics</a>
+        <a href="#">Fashion</a>
+        <a href="#">Home & Kitchen</a>
+        <a href="#">Books</a>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-message">
+            <p>
+                You are on <strong>clarencezon.com</strong>. Shop millions of products with fast, reliable delivery.
+                <a href="#">Click here to learn more.</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <main>
+        <!-- Category cards -->
+        <div class="card-grid">
+            <div class="card">
+                <h2>Electronics & Gadgets</h2>
+                <img src="https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Electronics" />
+                <a href="#">Shop now</a>
+            </div>
+            <div class="card">
+                <h2>Fashion & Style</h2>
+                <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Fashion" />
+                <a href="#">Explore clothing</a>
+            </div>
+            <div class="card">
+                <h2>Home & Kitchen</h2>
+                <img src="https://images.pexels.com/photos/3735410/pexels-photo-3735410.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Home and kitchen" />
+                <a href="#">Discover deals</a>
+            </div>
+            <div class="card">
+                <h2>Books & Learning</h2>
+                <img src="https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Books" />
+                <a href="#">Find your next read</a>
+            </div>
+        </div>
+
+        <!-- Deals row -->
+        <div class="deals-row">
+            <h2>Today’s Top Deals on Clarencezon</h2>
+            <div class="deals-scroll">
+                <div class="deal-item">
+                    <img src="https://images.pexels.com/photos/845434/pexels-photo-845434.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Headphones" />
+                    <div class="deal-label">Deal</div>
+                    <div class="deal-price">
+                        <span>AED 149</span> <small>List: AED 249</small>
+                    </div>
+                </div>
+                <div class="deal-item">
+                    <img src="https://images.pexels.com/photos/18104/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1600" alt="Laptop" />
+                    <div class="deal-label">Deal</div>
+                    <div class="deal-price">
+                        <span>AED 2,399</span> <small>List: AED 2,899</small>
+                    </div>
+                </div>
+                <div class="deal-item">
+                    <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Coffee maker" />
+                    <div class="deal-label">Deal</div>
+                    <div class="deal-price">
+                        <span>AED 199</span> <small>List: AED 299</small>
+                    </div>
+                </div>
+                <div class="deal-item">
+                    <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Kitchen set" />
+                    <div class="deal-label">Deal</div>
+                    <div class="deal-price">
+                        <span>AED 89</span> <small>List: AED 129</small>
+                    </div>
+                </div>
+                <div class="deal-item">
+                    <img src="https://images.pexels.com/photos/374016/pexels-photo-374016.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Shoes" />
+                    <div class="deal-label">Deal</div>
+                    <div class="deal-price">
+                        <span>AED 159</span> <small>List: AED 219</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign-in banner -->
+        <div class="signin-banner">
+            <p>See personalized recommendations and faster checkout on Clarencezon.</p>
+            <button>Sign in to Clarencezon</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <a href="#top">Back to top</a>
+        </div>
+        <div class="footer-links">
+            <div>
+                <h4>Get to Know Us</h4>
+                <ul>
+                    <li><a href="#">About Clarencezon</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press Releases</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Make Money with Us</h4>
+                <ul>
+                    <li><a href="#">Sell on Clarencezon</a></li>
+                    <li><a href="#">Affiliate Program</a></li>
+                    <li><a href="#">Advertise Your Products</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Payment & Shipping</h4>
+                <ul>
+                    <li><a href="#">Payment Methods</a></li>
+                    <li><a href="#">Shipping Rates</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Let Us Help You</h4>
+                <ul>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">Returns & Replacements</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © <span id="year"></span> Clarencezon.com, Inc. or its affiliates
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
